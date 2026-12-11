@@ -1,0 +1,13 @@
+bin/
+obj/
+publish/
+TestResults/
+*.trx
+*.db
+*.db-shm
+*.db-wal
+*.user
+.vs/
+.vscode/
+.idea/
+.DS_Store
