@@ -155,7 +155,8 @@ public sealed class ProductApiTests : IDisposable
         Assert.Equal(-25, result.Movement.Delta);
 
         var history = await _client.GetFromJsonAsync<List<MovementDto>>($"/api/products/{product.Id}/movements", Json);
-        Assert.Equal(new[] { MovementType.Out, MovementType.In, MovementType.In }, history!.Select(m => m.Type));
+        Assert.NotNull(history);
+        Assert.Equal(new[] { MovementType.Out, MovementType.In, MovementType.In }, history.Select(m => m.Type));
         Assert.Equal(new[] { 5, 30, 20 }, history.Select(m => m.QuantityAfter));
     }
 
